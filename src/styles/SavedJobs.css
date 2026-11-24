@@ -73,15 +73,13 @@
 }
 
 .sj-info {
-    flex: 1;
-    min-width: 220px;
+    flex: 1 1 200px;
+    min-width: 0;
 }
 
-.sj-job-title {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--navy, #172554);
+.sj-job-title,
+.sj-company {
+    overflow-wrap: anywhere;
 }
 
 .sj-company {
@@ -188,8 +186,20 @@
 }
 
 @media (max-width: 640px) {
+    .sj-card {
+        padding: 14px;
+    }
+
     .sj-side {
-        align-items: flex-start;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
         width: 100%;
+    }
+
+    .sj-new-btn {
+        width: 100%;
+        justify-content: center;
     }
 }

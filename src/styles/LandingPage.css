@@ -352,19 +352,7 @@
   filter: drop-shadow(0 15px 25px rgba(15, 118, 110, 0.12));
 }
 
-@keyframes float {
-  0% {
-    transform: translateY(0);
-  }
 
-  50% {
-    transform: translateY(-10px);
-  }
-
-  100% {
-    transform: translateY(0);
-  }
-}
 
 /* Responsive */
 
@@ -381,5 +369,29 @@
 
   .hero-image {
     border-radius: 16px;
+  }
+}
+
+@media (max-width: 991px) {
+  .hero {
+    min-height: auto;
+    padding: 40px 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .cta-heading {
+    font-size: 26px;
+  }
+
+  .sample-card {
+    padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sample-card,
+  .hero-image-wrapper {
+    animation: none;
   }
 }

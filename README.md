@@ -6,8 +6,6 @@ SkillBridge is a web app that helps students and freshers prepare for jobs. It c
 
 **Live Demo:** [skillbridge-olive-three.vercel.app](https://skillbridge-olive-three.vercel.app/)
 
----
-
 ## The Problem
 
 Many students and freshers do not know whether their skills match a job, which skills they are missing, or what to learn next. They also struggle to present their strengths in a professional resume. SkillBridge brings all of this into one simple platform.

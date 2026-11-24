@@ -1,31 +1,140 @@
+/* ---------- Navbar ---------- */
 .navbar-sb {
-  background: linear-gradient(90deg, #112240, #1e3a5f);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  padding: 0.65rem 0;
+  background: rgba(15, 31, 61, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.navBrand{
+/* ---------- Brand ---------- */
+.navbar-sb .navbar-brand {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: #ffffff;
+}
+
+.navbar-sb .navbar-brand b {
   color: #14b8a6;
 }
 
+/* ---------- Links ---------- */
+.navbar-sb .navbar-nav {
+  align-items: center;
+  gap: 6px;
+}
 
 .navbar-sb .nav-link {
-  color: #cbd5e1;
+  position: relative;
+  padding: 0.5rem 0.9rem;
+  font-size: 15px;
   font-weight: 500;
+  color: #cbd5e1;
+  border-radius: 8px;
+  transition: color 0.2s ease, background 0.2s ease;
 }
 
+.navbar-sb .nav-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.07);
+}
 
-.navbar-sb .nav-link:hover,
-.navbar-sb .nav-link.active {
+/* Active link: teal rang aur neeche underline (buttons ko chhodkar) */
+.navbar-sb .nav-link.active:not(.nav-btn-outline):not(.nav-btn-filled) {
   color: #14b8a6;
 }
 
-
-.navbar-sb .navbar-brand {
-  color: #ffffff;
-  font-weight: 700;
+.navbar-sb .nav-link.active:not(.nav-btn-outline):not(.nav-btn-filled)::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 2px;
+  height: 2px;
+  background: #14b8a6;
+  border-radius: 2px;
 }
 
+/* ---------- Login / Sign Up buttons ---------- */
+.navbar-sb .nav-btn-outline,
+.navbar-sb .nav-btn-filled {
+  padding: 0.45rem 1.15rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
 
+.navbar-sb .nav-btn-outline {
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+}
 
+.navbar-sb .nav-btn-outline:hover,
+.navbar-sb .nav-btn-outline.active {
+  color: #14b8a6;
+  border-color: #14b8a6;
+  background: rgba(20, 184, 166, 0.08);
+}
 
+.navbar-sb .nav-btn-filled {
+  color: #ffffff;
+  background: linear-gradient(135deg, #14b8a6, #0d9488);
+  border: 1.5px solid transparent;
+  box-shadow: 0 6px 16px rgba(20, 184, 166, 0.28);
+}
 
+.navbar-sb .nav-btn-filled:hover,
+.navbar-sb .nav-btn-filled.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #2dd4bf, #0d9488);
+  transform: translateY(-1px);
+}
+
+/* ---------- Hamburger button ---------- */
+.navbar-sb .navbar-toggler {
+  padding: 0.35rem 0.55rem;
+  border-color: rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+}
+
+.navbar-sb .navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(20, 184, 166, 0.35);
+}
+
+/* ---------- Phone aur tablet ---------- */
+@media (max-width: 991px) {
+  .navbar-sb .navbar-collapse {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+  }
+
+  .navbar-sb .navbar-nav {
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .navbar-sb .nav-link {
+    padding: 0.65rem 0.9rem;
+  }
+
+  /* Phone par underline ki jagah halka background */
+  .navbar-sb .nav-link.active:not(.nav-btn-outline):not(.nav-btn-filled) {
+    background: rgba(20, 184, 166, 0.12);
+  }
+
+  .navbar-sb .nav-link.active:not(.nav-btn-outline):not(.nav-btn-filled)::after {
+    display: none;
+  }
+
+  .navbar-sb .nav-btn-outline,
+  .navbar-sb .nav-btn-filled {
+    text-align: center;
+    margin-top: 4px;
+  }
+}

@@ -335,11 +335,37 @@
 }
 
 @media (max-width: 640px) {
-  .lr-add-row {
-    flex-direction: column;
-  }
+    .lr-card {
+        padding: 14px;
+    }
 
-  .lr-task {
-    flex-wrap: wrap;
-  }
+    .lr-header .lr-btn-primary,
+    .lr-add-row .lr-btn-outline {
+        width: 100%;
+    }
+
+    .lr-add-row {
+        flex-direction: column;
+    }
+
+    .lr-percent {
+        font-size: 1.5rem;
+    }
+
+    .lr-task {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+
+    .lr-task-title {
+        flex: 1 1 140px;
+    }
+
+    .lr-edit-input {
+        flex: 1 1 140px;
+    }
+
+    .lr-task-actions {
+        margin-left: auto;
+    }
 }
