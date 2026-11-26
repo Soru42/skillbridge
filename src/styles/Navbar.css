@@ -1,140 +1,347 @@
-/* ---------- Navbar ---------- */
-.navbar-sb {
-  position: sticky;
-  top: 0;
-  z-index: 1030;
-  padding: 0.65rem 0;
-  background: rgba(15, 31, 61, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+/* =================================
+   SKILLBRIDGE MODERN NAVBAR
+================================= */
+
+.sb-header {
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+    width: 100%;
 }
 
-/* ---------- Brand ---------- */
-.navbar-sb .navbar-brand {
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: -0.3px;
-  color: #ffffff;
+.sb-navbar {
+    background: rgba(15, 31, 61, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 20px rgba(15, 31, 61, 0.08);
 }
 
-.navbar-sb .navbar-brand b {
-  color: #14b8a6;
+.sb-container {
+    width: min(100% - 48px, 1400px);
+    min-height: 76px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
-/* ---------- Links ---------- */
-.navbar-sb .navbar-nav {
-  align-items: center;
-  gap: 6px;
+/* =================================
+   BRAND LOGO
+================================= */
+
+.sb-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    flex-shrink: 0;
 }
 
-.navbar-sb .nav-link {
-  position: relative;
-  padding: 0.5rem 0.9rem;
-  font-size: 15px;
-  font-weight: 500;
-  color: #cbd5e1;
-  border-radius: 8px;
-  transition: color 0.2s ease, background 0.2s ease;
+.sb-brand-text {
+    color: #ffffff;
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -1px;
 }
 
-.navbar-sb .nav-link:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.07);
+.sb-brand-text span {
+    color: #14b8a6;
 }
 
-/* Active link: teal rang aur neeche underline (buttons ko chhodkar) */
-.navbar-sb .nav-link.active:not(.nav-btn-outline):not(.nav-btn-filled) {
-  color: #14b8a6;
+.sb-brand-dot {
+    width: 7px;
+    height: 7px;
+    margin-top: 17px;
+    border-radius: 50%;
+    background: #2dd4bf;
+    box-shadow: 0 0 10px rgba(45, 212, 191, 0.7);
 }
 
-.navbar-sb .nav-link.active:not(.nav-btn-outline):not(.nav-btn-filled)::after {
-  content: "";
-  position: absolute;
-  left: 0.9rem;
-  right: 0.9rem;
-  bottom: 2px;
-  height: 2px;
-  background: #14b8a6;
-  border-radius: 2px;
+/* =================================
+   NAVIGATION CONTENT
+================================= */
+
+.sb-nav-content {
+    display: flex;
+    align-items: center;
+    gap: 35px;
 }
 
-/* ---------- Login / Sign Up buttons ---------- */
-.navbar-sb .nav-btn-outline,
-.navbar-sb .nav-btn-filled {
-  padding: 0.45rem 1.15rem;
-  font-weight: 600;
-  border-radius: 10px;
+.sb-nav-list {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
-.navbar-sb .nav-btn-outline {
-  color: #ffffff;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
+.sb-nav-list li {
+    margin: 0;
 }
 
-.navbar-sb .nav-btn-outline:hover,
-.navbar-sb .nav-btn-outline.active {
-  color: #14b8a6;
-  border-color: #14b8a6;
-  background: rgba(20, 184, 166, 0.08);
+.sb-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 13px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 9px;
+    transition: all 0.25s ease;
 }
 
-.navbar-sb .nav-btn-filled {
-  color: #ffffff;
-  background: linear-gradient(135deg, #14b8a6, #0d9488);
-  border: 1.5px solid transparent;
-  box-shadow: 0 6px 16px rgba(20, 184, 166, 0.28);
+.sb-nav-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.07);
 }
 
-.navbar-sb .nav-btn-filled:hover,
-.navbar-sb .nav-btn-filled.active {
-  color: #ffffff;
-  background: linear-gradient(135deg, #2dd4bf, #0d9488);
-  transform: translateY(-1px);
+.sb-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 13px;
+    right: 13px;
+    bottom: 3px;
+    height: 2px;
+    background: #14b8a6;
+    border-radius: 10px;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
 }
 
-/* ---------- Hamburger button ---------- */
-.navbar-sb .navbar-toggler {
-  padding: 0.35rem 0.55rem;
-  border-color: rgba(255, 255, 255, 0.25);
-  border-radius: 10px;
+.sb-nav-link.active {
+    color: #2dd4bf;
 }
 
-.navbar-sb .navbar-toggler:focus {
-  box-shadow: 0 0 0 0.2rem rgba(20, 184, 166, 0.35);
+.sb-nav-link.active::after {
+    transform: scaleX(1);
 }
 
-/* ---------- Phone aur tablet ---------- */
-@media (max-width: 991px) {
-  .navbar-sb .navbar-collapse {
-    margin-top: 0.75rem;
-    padding: 0.75rem;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-  }
+/* =================================
+   AUTHENTICATION BUTTONS
+================================= */
 
-  .navbar-sb .navbar-nav {
-    align-items: stretch;
-    gap: 4px;
-  }
+.sb-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
-  .navbar-sb .nav-link {
-    padding: 0.65rem 0.9rem;
-  }
+.sb-login-btn,
+.sb-signup-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 19px;
+    border-radius: 11px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
 
-  /* Phone par underline ki jagah halka background */
-  .navbar-sb .nav-link.active:not(.nav-btn-outline):not(.nav-btn-filled) {
-    background: rgba(20, 184, 166, 0.12);
-  }
+.sb-login-btn {
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.04);
+}
 
-  .navbar-sb .nav-link.active:not(.nav-btn-outline):not(.nav-btn-filled)::after {
+.sb-login-btn:hover,
+.sb-login-btn.active {
+    color: #2dd4bf;
+    border-color: #14b8a6;
+    background: rgba(20, 184, 166, 0.09);
+}
+
+.sb-signup-btn {
+    color: #ffffff;
+    background: linear-gradient(135deg, #14b8a6, #0d9488);
+    border: 1px solid transparent;
+    box-shadow: 0 5px 16px rgba(20, 184, 166, 0.23);
+}
+
+.sb-signup-btn:hover,
+.sb-signup-btn.active {
+    color: #ffffff;
+    background: linear-gradient(135deg, #2dd4bf, #0f9f91);
+    box-shadow: 0 8px 22px rgba(20, 184, 166, 0.35);
+    transform: translateY(-2px);
+}
+
+.sb-btn-arrow {
+    font-size: 18px;
+    transition: transform 0.25s ease;
+}
+
+.sb-signup-btn:hover .sb-btn-arrow {
+    transform: translateX(4px);
+}
+
+/* =================================
+   MOBILE MENU BUTTON
+================================= */
+
+.sb-menu-toggle {
     display: none;
-  }
+    width: 43px;
+    height: 43px;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+}
 
-  .navbar-sb .nav-btn-outline,
-  .navbar-sb .nav-btn-filled {
-    text-align: center;
-    margin-top: 4px;
-  }
+.sb-menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin: 4px auto;
+    border-radius: 5px;
+    background: #ffffff;
+    transition: all 0.25s ease;
+}
+
+.sb-menu-toggle.open span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.sb-menu-toggle.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.sb-menu-toggle.open span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+.sb-menu-toggle:focus-visible,
+.sb-nav-link:focus-visible,
+.sb-login-btn:focus-visible,
+.sb-signup-btn:focus-visible {
+    outline: 2px solid #2dd4bf;
+    outline-offset: 4px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 991px) {
+
+    .sb-container {
+        width: min(100% - 32px, 1400px);
+        min-height: 70px;
+    }
+
+    .sb-menu-toggle {
+        display: block;
+    }
+
+    .sb-nav-content {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 16px;
+        right: 16px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+
+        padding: 20px;
+        background: #152b4c;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        pointer-events: none;
+
+        transition: all 0.25s ease;
+    }
+
+    .sb-nav-content.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    .sb-nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    .sb-nav-link {
+        display: flex;
+        width: 100%;
+        padding: 13px;
+    }
+
+    .sb-nav-link::after {
+        display: none;
+    }
+
+    .sb-nav-link.active {
+        background: rgba(20, 184, 166, 0.12);
+        color: #2dd4bf;
+    }
+
+    .sb-nav-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sb-login-btn,
+    .sb-signup-btn {
+        width: 100%;
+        min-height: 46px;
+    }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 480px) {
+
+    .sb-container {
+        width: calc(100% - 28px);
+        min-height: 66px;
+    }
+
+    .sb-brand-text {
+        font-size: 1.45rem;
+    }
+
+    .sb-nav-content {
+        left: 10px;
+        right: 10px;
+        padding: 16px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .sb-navbar *,
+    .sb-navbar *::before,
+    .sb-navbar *::after {
+        transition: none !important;
+    }
 }

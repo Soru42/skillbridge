@@ -1,22 +1,38 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { fetchSavedJobs } from "../utils/jobsApi";
 import {
-  getSavedJobs,
-  getRoadmapTasks,
-  saveRoadmapTasks,
-  deleteRoadmapTask,
-} from "../utils/storage";
+  fetchTasks,
+  createTask,
+  updateTask,
+  removeTask,
+} from "../utils/tasksApi";
 import { buildTasksFromJobs } from "../utils/roadmap";
 import "../styles/LearningRoadmap.css";
 
 function LearningRoadmap() {
-  // Lazy initial state: localStorage is read only once, on the first render
-  const [tasks, setTasks] = useState(() => getRoadmapTasks());
+  const [tasks, setTasks] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [newTitle, setNewTitle] = useState("");
 
   // Edit mode: which task is being edited, and the text in its input
   const [editingId, setEditingId] = useState(null);
   const [editTitle, setEditTitle] = useState("");
+
+  // Page khulte hi backend se tasks lao (sirf ek baar)
+  useEffect(() => {
+    async function loadTasks() {
+      try {
+        const data = await fetchTasks();
+        setTasks(data);
+      } catch (err) {
+        setMessage(err.message);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    loadTasks();
+  }, []);
 
   // Progress is calculated from the tasks array, never hardcoded
   const completedCount = tasks.filter((task) => task.completed).length;
@@ -25,23 +41,43 @@ function LearningRoadmap() {
   const percent =
     totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100);
 
-  // Creates tasks from the missing skills of saved jobs
-  function handleSync() {
-    const newTasks = buildTasksFromJobs(getSavedJobs(), tasks);
+  // Saved jobs ke missing skills se tasks banao
+  async function handleSync() {
+    setMessage("");
+    const created = [];
 
-    if (newTasks.length === 0) {
-      setMessage("No new skills to add. Save more jobs from the Job Matcher.");
-      return;
+    try {
+      const jobs = await fetchSavedJobs();
+      const newTasks = buildTasksFromJobs(jobs, tasks);
+
+      if (newTasks.length === 0) {
+        setMessage("No new skills to add. Save more jobs from the Job Matcher.");
+        return;
+      }
+
+      // Har task backend par save karo (id backend banata hai)
+      for (const t of newTasks) {
+        const saved = await createTask({
+          title: t.title,
+          skill: t.skill || "",
+          completed: false,
+          source: t.source || "job",
+        });
+        created.push(saved);
+      }
+      setMessage(created.length + " new task(s) added.");
+    } catch (err) {
+      setMessage(err.message);
     }
 
-    const updatedTasks = [...tasks, ...newTasks];
-    setTasks(updatedTasks);
-    saveRoadmapTasks(updatedTasks);
-    setMessage(newTasks.length + " new task(s) added.");
+    // Jitne bhi ban gaye, screen par dikhao
+    if (created.length > 0) {
+      setTasks([...tasks, ...created]);
+    }
   }
 
   // Adds a task written by the user
-  function handleAdd() {
+  async function handleAdd() {
     const title = newTitle.trim();
 
     if (title === "") {
@@ -49,20 +85,19 @@ function LearningRoadmap() {
       return;
     }
 
-    const newTask = {
-      id: Date.now(),
-      title: title,
-      skill: "",
-      completed: false,
-      source: "manual",
-    };
-
-    const updatedTasks = [...tasks, newTask];
-    setTasks(updatedTasks);
-    saveRoadmapTasks(updatedTasks);
-
-    setNewTitle("");
-    setMessage("");
+    try {
+      const saved = await createTask({
+        title: title,
+        skill: "",
+        completed: false,
+        source: "manual",
+      });
+      setTasks([...tasks, saved]);
+      setNewTitle("");
+      setMessage("");
+    } catch (err) {
+      setMessage(err.message);
+    }
   }
 
   // Lets the user press Enter to add a task
@@ -74,12 +109,18 @@ function LearningRoadmap() {
   }
 
   // Flips completed between true and false for one task
-  function toggleTask(id) {
-    const updatedTasks = tasks.map((task) =>
-      task.id === id ? { ...task, completed: !task.completed } : task
-    );
-    setTasks(updatedTasks);
-    saveRoadmapTasks(updatedTasks);
+  async function toggleTask(task) {
+    try {
+      const saved = await updateTask(task.id, {
+        title: task.title,
+        skill: task.skill || "",
+        completed: !task.completed,
+        source: task.source,
+      });
+      setTasks(tasks.map((t) => (t.id === task.id ? saved : t)));
+    } catch (err) {
+      setMessage(err.message);
+    }
   }
 
   // Opens edit mode for one task
@@ -95,7 +136,7 @@ function LearningRoadmap() {
   }
 
   // Saves the new title of the task being edited
-  function saveEdit(id) {
+  async function saveEdit(task) {
     const title = editTitle.trim();
 
     if (title === "") {
@@ -103,20 +144,29 @@ function LearningRoadmap() {
       return;
     }
 
-    const updatedTasks = tasks.map((task) =>
-      task.id === id ? { ...task, title: title } : task
-    );
-    setTasks(updatedTasks);
-    saveRoadmapTasks(updatedTasks);
-
-    cancelEdit();
-    setMessage("");
+    try {
+      const saved = await updateTask(task.id, {
+        title: title,
+        skill: task.skill || "",
+        completed: task.completed,
+        source: task.source,
+      });
+      setTasks(tasks.map((t) => (t.id === task.id ? saved : t)));
+      cancelEdit();
+      setMessage("");
+    } catch (err) {
+      setMessage(err.message);
+    }
   }
 
-  // Removes a task from localStorage and from the screen
-  function handleDelete(id) {
-    deleteRoadmapTask(id);
-    setTasks(tasks.filter((task) => task.id !== id));
+  // Removes a task from the backend and from the screen
+  async function handleDelete(id) {
+    try {
+      await removeTask(id);
+      setTasks(tasks.filter((task) => task.id !== id));
+    } catch (err) {
+      setMessage(err.message);
+    }
   }
 
   return (
@@ -199,7 +249,11 @@ function LearningRoadmap() {
       )}
 
       {/* Task list */}
-      {tasks.length === 0 ? (
+      {isLoading ? (
+        <div className="text-center py-5">
+          <div className="spinner-border" role="status" aria-label="Loading"></div>
+        </div>
+      ) : tasks.length === 0 ? (
         <div className="lr-empty">
           <div className="lr-empty-icon">
             <i className="bi bi-graph-up-arrow"></i>
@@ -221,7 +275,7 @@ function LearningRoadmap() {
                 className="lr-check"
                 id={"task-" + task.id}
                 checked={task.completed}
-                onChange={() => toggleTask(task.id)}
+                onChange={() => toggleTask(task)}
               />
 
               {editingId === task.id ? (
@@ -237,7 +291,7 @@ function LearningRoadmap() {
                     <button
                       type="button"
                       className="lr-btn-save"
-                      onClick={() => saveEdit(task.id)}
+                      onClick={() => saveEdit(task)}
                     >
                       Save
                     </button>

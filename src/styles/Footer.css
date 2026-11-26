@@ -1,99 +1,457 @@
-/* Footer: halka dark navy, compact height */
+
+/* =========================================
+   SKILLBRIDGE PREMIUM FOOTER
+========================================= */
+
 .sbf {
-  padding: 2.5rem 0 1rem;
-  background-color: #14305a;
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 0 1.2rem;
+    background: linear-gradient(
+        135deg,
+        #102747 0%,
+        #14305a 55%,
+        #102747 100%
+    );
+    color: #cbd5e1;
+    isolation: isolate;
 }
 
-/* Footer ke andar light text chahiye, isliye colors yahin likhe hain */
+/* Decorative glow */
+
+.sbf-glow {
+    position: absolute;
+    top: -180px;
+    right: -100px;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: rgba(20, 184, 166, 0.09);
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.sbf-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================
+   MAIN FOOTER LAYOUT
+========================================= */
+
+.sbf-main {
+    --bs-gutter-x: 2.5rem;
+    --bs-gutter-y: 2.5rem;
+    padding-bottom: 2.7rem;
+}
+
+/* =========================================
+   BRAND SECTION
+========================================= */
+
 .sbf-brand {
-  margin-bottom: 0.6rem;
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-bottom: 0.8rem;
+
+    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    text-decoration: none;
+
+    transition: opacity 0.25s ease;
 }
 
-.sbf-brand span {
-  color: var(--teal-light);
+.sbf-brand:hover {
+    color: #ffffff;
+    opacity: 0.9;
+}
+
+.sbf-brand > span:first-child {
+    color: #14b8a6;
+}
+
+.sbf-brand-dot {
+    width: 7px;
+    height: 7px;
+    margin-top: 19px;
+    border-radius: 50%;
+    background: #2dd4bf;
+    box-shadow: 0 0 10px rgba(45, 212, 191, 0.7);
+}
+
+.sbf-tagline {
+    margin-bottom: 0.65rem;
+    color: #2dd4bf;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
 }
 
 .sbf-about {
-  max-width: 420px;
-  margin-bottom: 1rem;
-  font-size: 0.88rem;
-  line-height: 1.6;
-  color: #cbd5e1;
+    max-width: 440px;
+    margin-bottom: 1.4rem;
+
+    color: #cbd5e1;
+    font-size: 0.91rem;
+    line-height: 1.85;
 }
 
+/* =========================================
+   LINKEDIN BUTTON
+========================================= */
+
 .sbf-social {
-  display: inline-block;
-  padding: 0.35rem 1rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 999px;
-  transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 0.65rem 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.04);
+
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
 }
 
 .sbf-social:hover {
-  color: #ffffff;
-  background-color: var(--teal);
-  border-color: var(--teal);
+    color: #ffffff;
+    background: rgba(20, 184, 166, 0.14);
+    border-color: #14b8a6;
+    transform: translateY(-3px);
+}
+
+.sbf-social-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+
+    color: #102747;
+    background: #ffffff;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.sbf-social-arrow {
+    color: #2dd4bf;
+    font-size: 16px;
+    transition: transform 0.25s ease;
+}
+
+.sbf-social:hover .sbf-social-arrow {
+    transform: translate(3px, -3px);
+}
+
+/* =========================================
+   FOOTER HEADINGS
+========================================= */
+
+.sbf-link-col {
+    padding-top: 0.35rem;
 }
 
 .sbf-heading {
-  margin-bottom: 0.8rem;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #ffffff;
+    position: relative;
+    display: inline-block;
+
+    margin-bottom: 1.4rem;
+    padding-bottom: 0.65rem;
+
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
 }
 
+.sbf-heading::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 30px;
+    height: 2px;
+    border-radius: 5px;
+
+    background: #14b8a6;
+}
+
+/* =========================================
+   FOOTER LINKS
+========================================= */
+
 .sbf-links {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.88rem;
-  color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    color: #cbd5e1;
+    font-size: 0.9rem;
 }
 
 .sbf-links li {
-  margin-bottom: 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
+/* Product feature dots */
+
+.sbf-link-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #14b8a6;
+    opacity: 0.8;
+}
+
+/* Quick links */
+
 .sbf-links a {
-  color: #cbd5e1;
-  transition: color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    width: 100%;
+    color: #cbd5e1;
+    text-decoration: none;
+
+    transition: all 0.25s ease;
+}
+
+.sbf-links a span {
+    color: #2dd4bf;
+    opacity: 0;
+    transform: translate(-4px, 4px);
+    transition: all 0.25s ease;
 }
 
 .sbf-links a:hover {
-  color: var(--teal-light);
+    color: #2dd4bf;
+    transform: translateX(4px);
 }
 
-/* row ka gap kam kiya (JSX mein g-5 hai, yahan override) */
-.sbf .row {
-  --bs-gutter-y: 1.2rem;
-  --bs-gutter-x: 2rem;
+.sbf-links a:hover span {
+    opacity: 1;
+    transform: translate(0, 0);
 }
+
+/* =========================================
+   FOOTER BOTTOM
+========================================= */
 
 .sbf-bottom {
-  margin-top: 1.5rem;
-  padding-top: 0.9rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-  font-size: 0.8rem;
-  color: #94a3b8;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding-top: 1.3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.sbf-bottom p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.82rem;
+    line-height: 1.6;
 }
 
 .sbf-bottom strong {
-  color: #ffffff;
+    color: #ffffff;
+    font-weight: 700;
 }
 
-@media (min-width: 768px) {
-  .sbf-bottom {
-    flex-direction: row;
-    justify-content: space-between;
-  }
+.sbf-credit {
+    text-align: right;
+}
+
+.sbf-heart {
+    color: #2dd4bf;
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+
+    .sbf {
+        padding-top: 3.5rem;
+    }
+
+    .sbf-main {
+        --bs-gutter-x: 2rem;
+        padding-bottom: 2.2rem;
+    }
+
+    .sbf-about {
+        max-width: 550px;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .sbf {
+        padding: 3rem 0 1rem;
+    }
+
+    .sbf-main {
+        --bs-gutter-x: 1.2rem;
+        --bs-gutter-y: 2.3rem;
+        padding-bottom: 2rem;
+    }
+
+    .sbf-brand {
+        font-size: 1.65rem;
+    }
+
+    .sbf-about {
+        font-size: 0.88rem;
+        line-height: 1.75;
+    }
+
+    .sbf-heading {
+        margin-bottom: 1.1rem;
+    }
+
+    .sbf-links {
+        gap: 0.85rem;
+        font-size: 0.85rem;
+    }
+
+    .sbf-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding-top: 1.1rem;
+    }
+
+    .sbf-credit {
+        text-align: left;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .sbf-links {
+        font-size: 0.8rem;
+    }
+
+    .sbf-main {
+        --bs-gutter-x: 0.8rem;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .sbf *,
+    .sbf *::before,
+    .sbf *::after {
+        transition: none !important;
+    }
+}
+
+/* =================================
+   COMPACT FOOTER HEIGHT
+================================= */
+
+.sbf {
+    padding: 2rem 0 0.8rem;
+}
+
+.sbf-main {
+    padding-bottom: 1.4rem;
+    --bs-gutter-y: 1rem;
+}
+
+.sbf-brand {
+    font-size: 1.55rem;
+    margin-bottom: 0.4rem;
+}
+
+.sbf-brand-dot {
+    margin-top: 14px;
+}
+
+.sbf-tagline {
+    margin-bottom: 0.35rem;
+    font-size: 0.85rem;
+}
+
+.sbf-about {
+    margin-bottom: 0.8rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.sbf-social {
+    padding: 0.45rem 0.85rem;
+}
+
+.sbf-heading {
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.45rem;
+    font-size: 0.95rem;
+}
+
+.sbf-links {
+    gap: 0.65rem;
+    font-size: 0.85rem;
+}
+
+.sbf-bottom {
+    padding-top: 0.8rem;
+    gap: 8px;
+}
+
+.sbf-bottom p {
+    font-size: 0.78rem;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .sbf {
+        padding: 1.8rem 0 0.8rem;
+    }
+
+    .sbf-main {
+        padding-bottom: 1.2rem;
+        --bs-gutter-y: 1.4rem;
+    }
+
+    .sbf-bottom {
+        padding-top: 0.8rem;
+    }
 }

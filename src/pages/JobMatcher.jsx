@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { analyzeJob, softSkills } from "../utils/matching";
-import { saveJob } from "../utils/storage";
+import { createSavedJob } from "../utils/jobsApi";
 import MatchResults from "../components/MatchResults";
 import "../styles/JobMatcher.css";
 
@@ -15,6 +15,8 @@ function JobMatcher() {
     const [error, setError] = useState("");
     const [isSaved, setIsSaved] = useState(false);
     const [isAnalyzing, setIsAnalyzing] = useState(false);
+    const [isSaving, setIsSaving] = useState(false);
+    const [saveError, setSaveError] = useState("");
 
     function addSkill() {
         const newSkill = skillInput.trim().toLowerCase();
@@ -55,6 +57,7 @@ function JobMatcher() {
 
         setError("");
         setIsSaved(false);
+        setSaveError("");
         setResult(null); // hide the old result while loading
         setIsAnalyzing(true);
 
@@ -65,18 +68,28 @@ function JobMatcher() {
         }, 700);
     }
 
-    function handleSaveJob() {
-        saveJob({
-            jobTitle: jobTitle.trim() || "Untitled Job",
-            company: company.trim(),
-            jobDescription,
-            matchPercent: result.matchPercent,
-            matchedSkills: result.matchedSkills,
-            missingSkills: result.missingSkills,
-            softMatched: result.softMatched || [],
-            softMissing: result.softMissing || [],
-        });
-        setIsSaved(true);
+    async function handleSaveJob() {
+        setSaveError("");
+        setIsSaving(true);
+
+        try {
+            await createSavedJob({
+                jobTitle: jobTitle.trim() || "Untitled Job",
+                company: company.trim(),
+                jobDescription,
+                matchPercent: result.matchPercent,
+                matchedSkills: result.matchedSkills,
+                missingSkills: result.missingSkills,
+                softMatched: result.softMatched || [],
+                softMissing: result.softMissing || [],
+                dateAnalyzed: new Date().toISOString().slice(0, 10), // e.g. "2026-11-26"
+            });
+            setIsSaved(true);
+        } catch (err) {
+            setSaveError(err.message);
+        } finally {
+            setIsSaving(false);
+        }
     }
 
     // Popular skills the user has not added yet
@@ -249,7 +262,7 @@ function JobMatcher() {
                 </div>
             </div>
 
-              {/* Error and Analyze button */}
+            {/* Error and Analyze button */}
             <div className="mt-4">
                 {error && (
                     <div className="alert alert-danger py-2" role="alert">
@@ -290,13 +303,15 @@ function JobMatcher() {
                             type="button"
                             className={isSaved ? "jm-btn-saved" : "jm-btn-save"}
                             onClick={handleSaveJob}
-                            disabled={isSaved}
+                            disabled={isSaved || isSaving}
                         >
                             {isSaved ? (
                                 <>
                                     <i className="bi bi-check-circle-fill me-2"></i>
                                     Saved
                                 </>
+                            ) : isSaving ? (
+                                "Saving..."
                             ) : (
                                 <>
                                     <i className="bi bi-bookmark-plus me-2"></i>
@@ -311,6 +326,12 @@ function JobMatcher() {
                             </Link>
                         )}
                     </div>
+
+                    {saveError && (
+                        <div className="alert alert-danger py-2 mt-3" role="alert">
+                            {saveError}
+                        </div>
+                    )}
                 </>
             )}
         </div>

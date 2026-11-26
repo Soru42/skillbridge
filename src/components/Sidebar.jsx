@@ -1,7 +1,18 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import "../styles/Sidebar.css";
+import { removeToken } from "../utils/api";
+import { removeUser } from "../utils/storage";
 
 function Sidebar({ isOpen, onClose }) {
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        removeToken();   // token hatao
+        removeUser();    // profile hatao
+        onClose();       // mobile par menu band karo
+        navigate("/login");
+    };
+
     return (
         <div className={isOpen ? "sidebar sidebar-open" : "sidebar"}>
 
@@ -56,10 +67,10 @@ function Sidebar({ isOpen, onClose }) {
                     <span>Settings</span>
                 </NavLink> */}
 
-                <NavLink to="/login" className="sidebar-link" onClick={onClose}>
+                <button type="button" className="sidebar-link sidebar-logout" onClick={handleLogout}>
                     <i className="bi bi-box-arrow-right"></i>
                     <span>Logout</span>
-                </NavLink>
+                </button>
             </div>
         </div>
     );

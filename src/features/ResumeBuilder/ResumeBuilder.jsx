@@ -5,7 +5,7 @@ import {
   createProject,
   createExperience,
 } from "./utils/emptyResume.js";
-import { getResume, saveResume } from "../../utils/storage.js";
+import { fetchResume, saveResumeToServer } from "../../utils/resumeApi.js";
 import PersonalForm from "./components/PersonalForm.jsx";
 import SummaryForm from "./components/SummaryForm.jsx";
 import SkillsForm from "./components/SkillsForm.jsx";
@@ -25,21 +25,51 @@ const itemCreators = {
 };
 
 function ResumeBuilder() {
+  const [resume, setResume] = useState(emptyResume);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isLoaded, setIsLoaded] = useState(false); // true sirf tab jab server se data aa gaya
+  const [loadError, setLoadError] = useState("");
+  const [saveStatus, setSaveStatus] = useState("saved"); // "saving" | "saved" | "error"
 
-  const [resume, setResume] = useState(() => {
-    const saved = getResume() || {};
-    return {
-      ...emptyResume,
-      ...saved,
-      personal: { ...emptyResume.personal, ...saved.personal },
-      skills: { ...emptyResume.skills, ...saved.skills },
-    };
-  });
-
-
+  // Page khulte hi server se resume lao (sirf ek baar)
   useEffect(() => {
-    saveResume(resume);
-  }, [resume]);
+    async function loadResume() {
+      try {
+        const saved = await fetchResume(); // khaali ho to {}
+        setResume({
+          ...emptyResume,
+          ...saved,
+          personal: { ...emptyResume.personal, ...saved.personal },
+          skills: { ...emptyResume.skills, ...saved.skills },
+        });
+        setIsLoaded(true);
+      } catch (err) {
+        setLoadError(err.message);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    loadResume();
+  }, []);
+
+  // Auto-save: typing rukne ke 800ms baad server par save
+  useEffect(() => {
+    if (!isLoaded) return; // load fail hua ho to kabhi save mat karo
+
+    setSaveStatus("saving");
+
+    const timer = setTimeout(async () => {
+      try {
+        await saveResumeToServer(resume);
+        setSaveStatus("saved");
+      } catch (err) {
+        setSaveStatus("error");
+      }
+    }, 800);
+
+    // Agar user ne phir se type kiya to purana timer cancel
+    return () => clearTimeout(timer);
+  }, [resume, isLoaded]);
 
   // ---------- Single cheezein ----------
   function updatePersonal(field, value) {
@@ -72,6 +102,25 @@ function ResumeBuilder() {
     setResume({ ...resume, [section]: filteredList });
   }
 
+  // ---------- Loading / error screens ----------
+  if (isLoading) {
+    return (
+      <div className="text-center py-5">
+        <div className="spinner-border" role="status" aria-label="Loading"></div>
+      </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <div className="container py-4">
+        <div className="alert alert-danger" role="alert">
+          Could not load your resume: {loadError}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="rb-page">
       <div className="rb-header">
@@ -89,7 +138,21 @@ function ResumeBuilder() {
 
         <div className="rb-header-right">
           <span className="rb-saved-badge">
-            <i className="bi bi-check-circle-fill"></i> Auto-saved
+            {saveStatus === "saving" && (
+              <>
+                <i className="bi bi-arrow-repeat"></i> Saving...
+              </>
+            )}
+            {saveStatus === "saved" && (
+              <>
+                <i className="bi bi-check-circle-fill"></i> Auto-saved
+              </>
+            )}
+            {saveStatus === "error" && (
+              <>
+                <i className="bi bi-exclamation-circle-fill"></i> Not saved
+              </>
+            )}
           </span>
           <button
             type="button"

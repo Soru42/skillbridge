@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import MatchResults from "../components/MatchResults.jsx";
-import { getSavedJobs, deleteJob } from "../utils/storage.js";
+import { fetchSavedJobs, removeSavedJob } from "../utils/jobsApi.js";
 import "../styles/SavedJobs.css";
 
-// "2026-11-17" ko "17 Nov 2026" banata hai
+// "2026-11-17" to "17 Nov 2026" 
 function formatDate(dateString) {
     const date = new Date(dateString);
     if (isNaN(date)) return dateString || "Unknown date";
@@ -15,7 +15,6 @@ function formatDate(dateString) {
     });
 }
 
-// Match percent se badge ka level nikalo
 function getLevelClass(percent) {
     if (percent >= 70) return "sj-badge-high";
     if (percent >= 40) return "sj-badge-mid";
@@ -23,22 +22,42 @@ function getLevelClass(percent) {
 }
 
 function SavedJobs() {
-    const [jobs, setJobs] = useState(() => getSavedJobs());
+    const [jobs, setJobs] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState("");
     const [openJobId, setOpenJobId] = useState(null);
+
+    useEffect(() => {
+        async function loadJobs() {
+            try {
+                const data = await fetchSavedJobs();
+                setJobs([...data].reverse());
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                setIsLoading(false);
+            }
+        }
+        loadJobs();
+    }, []);
 
     function handleReopen(id) {
         // Agar wahi job pehle se khuli hai to band kar do, warna kholo
         setOpenJobId(openJobId === id ? null : id);
     }
 
-    function handleDelete(id) {
+    async function handleDelete(id) {
         const sure = window.confirm("Delete this saved job?");
         if (!sure) return;
 
-        deleteJob(id); // localStorage se hatao
-        setJobs(getSavedJobs()); // state refresh karo, tabhi screen update hogi
-        if (openJobId === id) {
-            setOpenJobId(null); // agar wahi job khuli thi to band kar do
+        try {
+            await removeSavedJob(id); // backend se hatao
+            setJobs(jobs.filter((job) => job.id !== id)); // screen se hatao
+            if (openJobId === id) {
+                setOpenJobId(null); // agar wahi job khuli thi to band kar do
+            }
+        } catch (err) {
+            setError(err.message);
         }
     }
 
@@ -49,7 +68,9 @@ function SavedJobs() {
                 <div>
                     <h2 className="sj-title">Saved Jobs</h2>
                     <p className="sj-sub">
-                        {jobs.length === 0
+                        {isLoading
+                            ? "Loading your saved jobs..."
+                            : jobs.length === 0
                             ? "Jobs you save from the Job Matcher will appear here"
                             : `${jobs.length} saved ${jobs.length === 1 ? "job" : "jobs"}, reopen any report or remove it`}
                     </p>
@@ -59,7 +80,17 @@ function SavedJobs() {
                 </Link>
             </div>
 
-            {jobs.length === 0 ? (
+            {error && (
+                <div className="alert alert-danger py-2" role="alert">
+                    {error}
+                </div>
+            )}
+
+            {isLoading ? (
+                <div className="text-center py-5">
+                    <div className="spinner-border" role="status" aria-label="Loading"></div>
+                </div>
+            ) : jobs.length === 0 ? (
                 <div className="sj-empty">
                     <div className="sj-empty-icon">
                         <i className="bi bi-briefcase"></i>

@@ -9,24 +9,28 @@ import JobMatcher from "./pages/JobMatcher.jsx";
 import SavedJobs from "./pages/SavedJobs.jsx";
 import LearningRoadmap from "./pages/LearningRoadmap.jsx";
 import ResumeBuilder from "./features/ResumeBuilder/ResumeBuilder.jsx";
+import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
   return (
+
     <Routes>
-      {/* Website pages: Navbar + Footer */}
+      {/* Public pages */}
       <Route element={<PublicLayout />}>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<SignUp />} />
       </Route>
 
-      {/* App pages: Sidebar */}
-      <Route element={<AppLayout />}>
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/job-matcher" element={<JobMatcher />} />
-        <Route path="/saved-jobs" element={<SavedJobs />} />
-        <Route path="/roadmap" element={<LearningRoadmap/>} />
-        <Route path="/resume-builder" element={<ResumeBuilder />} />
+      {/* After Login */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/job-matcher" element={<JobMatcher />} />
+          <Route path="/saved-jobs" element={<SavedJobs />} />
+          <Route path="/roadmap" element={<LearningRoadmap />} />
+          <Route path="/resume-builder" element={<ResumeBuilder />} />
+        </Route>
       </Route>
     </Routes>
   );

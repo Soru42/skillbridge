@@ -79,3 +79,8 @@ export function saveResume(resume) {
   localStorage.setItem(RESUME_KEY, JSON.stringify(resume));
 }
 
+// Logout ke time profile hatane ke liye
+export function removeUser() {
+  localStorage.removeItem(USER_KEY);
+}
+

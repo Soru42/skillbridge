@@ -1,50 +1,119 @@
-import { Link, NavLink } from 'react-router-dom';
-import '../styles/Navbar.css';
-import { useState } from 'react';
+
+import { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import "../styles/Navbar.css";
 
 const Navbar = () => {
     const [openMenu, setOpenMenu] = useState(false);
 
-    // Link dabane par phone ka menu band ho jaye
-    function closeMenu() {
-        setOpenMenu(false);
-    }
+    const closeMenu = () => setOpenMenu(false);
+
+    // Close mobile menu with Escape key
+    useEffect(() => {
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") {
+                closeMenu();
+            }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, []);
+
+    const getNavClass = ({ isActive }) =>
+        `sb-nav-link ${isActive ? "active" : ""}`;
 
     return (
-        <nav className="navbar navbar-expand-lg navbar-dark navbar-sb">
-            <div className="container">
-                <Link to="/" className="navbar-brand" onClick={closeMenu}>
-                    Skill<b>Bridge</b>
-                </Link>
+        <header className="sb-header">
+            <nav className="sb-navbar">
+                <div className="sb-container">
 
-                <button
-                    type="button"
-                    className="navbar-toggler"
-                    aria-label="Toggle navigation"
-                    aria-expanded={openMenu}
-                    onClick={() => setOpenMenu(!openMenu)}
-                >
-                    <span className="navbar-toggler-icon"></span>
-                </button>
+                    {/* Brand */}
+                    <Link
+                        to="/"
+                        className="sb-brand"
+                        onClick={closeMenu}
+                        aria-label="SkillBridge Home"
+                    >
+                        <span className="sb-brand-text">
+                            Skill<span>Bridge</span>
+                        </span>
+                        <span className="sb-brand-dot"></span>
+                    </Link>
 
-                <div className={openMenu ? 'collapse navbar-collapse show' : 'collapse navbar-collapse'}>
-                    <ul className="navbar-nav ms-auto">
-                        <li className="nav-item">
-                            <NavLink to="/" end className="nav-link" onClick={closeMenu}>Home</NavLink>
-                        </li>
-                        <li className="nav-item">
-                            <NavLink to="/dashboard" className="nav-link" onClick={closeMenu}>Dashboard</NavLink>
-                        </li>
-                        <li className="nav-item">
-                            <NavLink to="/login" className="nav-link nav-btn-outline" onClick={closeMenu}>Login</NavLink>
-                        </li>
-                        <li className="nav-item">
-                            <NavLink to="/signup" className="nav-link nav-btn-filled" onClick={closeMenu}>Sign Up</NavLink>
-                        </li>
-                    </ul>
+                    {/* Mobile Toggle */}
+                    <button
+                        type="button"
+                        className={`sb-menu-toggle ${openMenu ? "open" : ""}`}
+                        onClick={() => setOpenMenu(!openMenu)}
+                        aria-label={openMenu ? "Close menu" : "Open menu"}
+                        aria-expanded={openMenu}
+                        aria-controls="sb-navigation"
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    {/* Navigation */}
+                    <div
+                        id="sb-navigation"
+                        className={`sb-nav-content ${openMenu ? "show" : ""}`}
+                    >
+                        <ul className="sb-nav-list">
+
+                            <li>
+                                <NavLink
+                                    to="/"
+                                    end
+                                    className={getNavClass}
+                                    onClick={closeMenu}
+                                >
+                                    Home
+                                </NavLink>
+                            </li>
+
+                            <li>
+                                <NavLink
+                                    to="/dashboard"
+                                    className={getNavClass}
+                                    onClick={closeMenu}
+                                >
+                                    Dashboard
+                                </NavLink>
+                            </li>
+
+                        </ul>
+
+                        {/* Authentication Buttons */}
+                        <div className="sb-nav-actions">
+
+                            <NavLink
+                                to="/login"
+                                className="sb-login-btn"
+                                onClick={closeMenu}
+                            >
+                                Login
+                            </NavLink>
+
+                            <NavLink
+                                to="/signup"
+                                className="sb-signup-btn"
+                                onClick={closeMenu}
+                            >
+                                Get Started
+                                <span className="sb-btn-arrow">→</span>
+                            </NavLink>
+
+                        </div>
+                    </div>
+
                 </div>
-            </div>
-        </nav>
+            </nav>
+        </header>
     );
 };
 

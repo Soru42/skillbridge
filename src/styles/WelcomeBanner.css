@@ -1,52 +1,370 @@
+
+/* =========================================
+   SKILLBRIDGE WELCOME BANNER
+========================================= */
+
 .welcome-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: var(--card-pad) 24px;
-  background: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%);
-  border-color: #dbe2f1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    min-height: 265px;
+    padding: 30px 38px;
+    margin-bottom: 14px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: linear-gradient(
+        115deg,
+        #e8fbf8 0%,
+        #ffffff 48%,
+        #eef2ff 100%
+    );
+
+    border: 1px solid #d9e7f5;
+    border-radius: 17px;
+
+    box-shadow: 0 4px 15px rgba(15, 31, 61, 0.045);
 }
+
+/* =========================================
+   DECORATIVE ELEMENTS
+========================================= */
+
+.welcome-decoration {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.welcome-circle-one {
+    width: 230px;
+    height: 230px;
+    top: -145px;
+    right: 14%;
+    background: rgba(20, 184, 166, 0.08);
+}
+
+.welcome-circle-two {
+    width: 180px;
+    height: 180px;
+    bottom: -135px;
+    right: 35%;
+    background: rgba(99, 102, 241, 0.055);
+}
+
+/* =========================================
+   LEFT CONTENT
+========================================= */
 
 .welcome-content {
-  max-width: 560px;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    max-width: 620px;
 }
+
+/* Top pill */
+
+.welcome-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 8px 15px;
+    margin-bottom: 15px;
+
+    color: #0d9488;
+    background: rgba(20, 184, 166, 0.09);
+    border: 1px solid rgba(20, 184, 166, 0.28);
+    border-radius: 50px;
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.welcome-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #14b8a6;
+    box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.12);
+}
+
+/* Heading */
 
 .welcome-title {
-  margin: 10px 0 6px;
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: var(--navy);
+    margin: 0 0 9px;
+
+    color: #102747;
+    font-size: clamp(25px, 2.1vw, 32px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.9px;
 }
+
+.welcome-name {
+    color: #0fae9e;
+}
+
+/* Description */
 
 .welcome-text {
-  margin: 0 0 16px;
-  font-size: 14px;
-  color: #4a5b78;
-  max-width: 560px;
+    max-width: 570px;
+    margin: 0 0 17px;
+
+    color: #64748b;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.65;
 }
 
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
 .welcome-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.welcome-buttons .btn-main,
+.welcome-buttons .btn-border {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 44px;
+    padding: 0 19px;
+
+    border-radius: 11px;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: all 0.25s ease;
+}
+
+/* Primary button */
+
+.welcome-buttons .btn-main {
+    color: #ffffff;
+    background: linear-gradient(135deg, #14b8a6, #0d9488);
+    border: 1px solid transparent;
+    box-shadow: 0 6px 15px rgba(20, 184, 166, 0.2);
+}
+
+.welcome-buttons .btn-main:hover {
+    color: #ffffff;
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    box-shadow: 0 9px 20px rgba(20, 184, 166, 0.3);
+    transform: translateY(-2px);
+}
+
+.welcome-btn-arrow {
+    font-size: 18px;
+    transition: transform 0.25s ease;
+}
+
+.welcome-buttons .btn-main:hover .welcome-btn-arrow {
+    transform: translateX(4px);
+}
+
+/* Secondary button */
+
+.welcome-buttons .btn-border {
+    color: #102747;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1.5px solid #102747;
+}
+
+.welcome-buttons .btn-border:hover {
+    color: #0d9488;
+    background: #ffffff;
+    border-color: #14b8a6;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   RIGHT ILLUSTRATION
+========================================= */
+
+.welcome-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 31%;
+    min-width: 200px;
+    height: 220px;
+    z-index: 1;
+}
+
+.welcome-image-circle {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(20, 184, 166, 0.12),
+        rgba(20, 184, 166, 0.025) 70%,
+        transparent 100%
+    );
 }
 
 .welcome-img {
-  width: 280px;
-  height: 210px;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  flex-shrink: 0;
+    position: relative;
+    display: block;
+
+    width: 100%;
+    max-width: 230px;
+    max-height: 220px;
+
+    object-fit: contain;
+    filter: drop-shadow(0 10px 12px rgba(15, 31, 61, 0.09));
+
+    transition: transform 0.35s ease;
 }
 
-@media (max-width: 768px) {
-  .welcome-banner {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+.welcome-banner:hover .welcome-img {
+    transform: translateY(-4px);
+}
 
-  .welcome-img {
-    display: none;
-  }
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+
+    .welcome-banner {
+        min-height: 235px;
+        padding: 25px;
+        gap: 12px;
+    }
+
+    .welcome-content {
+        max-width: 65%;
+    }
+
+    .welcome-visual {
+        flex-basis: 30%;
+        min-width: 155px;
+    }
+
+    .welcome-img {
+        max-width: 185px;
+        max-height: 185px;
+    }
+
+    .welcome-title {
+        font-size: 26px;
+    }
+
+    .welcome-text {
+        font-size: 14px;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .welcome-banner {
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 23px 20px;
+        gap: 8px;
+    }
+
+    .welcome-content {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .welcome-pill {
+        margin-bottom: 13px;
+        font-size: 12px;
+    }
+
+    .welcome-title {
+        font-size: 25px;
+    }
+
+    .welcome-text {
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .welcome-buttons {
+        gap: 9px;
+    }
+
+    .welcome-buttons .btn-main,
+    .welcome-buttons .btn-border {
+        min-height: 42px;
+        padding: 0 13px;
+        font-size: 12px;
+    }
+
+    .welcome-visual {
+        width: 100%;
+        min-width: 0;
+        height: 150px;
+        flex: auto;
+        margin-top: 5px;
+    }
+
+    .welcome-img {
+        max-height: 150px;
+        max-width: 175px;
+    }
+
+    .welcome-image-circle {
+        width: 135px;
+        height: 135px;
+    }
+}
+
+/* Small screens */
+
+@media (max-width: 380px) {
+
+    .welcome-title {
+        font-size: 22px;
+    }
+
+    .welcome-buttons {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .welcome-buttons .btn-main,
+    .welcome-buttons .btn-border {
+        width: 100%;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-banner *,
+    .welcome-banner *::before,
+    .welcome-banner *::after {
+        transition: none !important;
+    }
 }

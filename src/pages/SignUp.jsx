@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import '../styles/SignUp.css';
 import { useState } from 'react';
 import { saveUser } from '../utils/storage';
+import { apiRequest, saveToken } from '../utils/api';
 
 function SignUp() {
     const navigate = useNavigate();
@@ -10,6 +11,7 @@ function SignUp() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState({});
+    const [isLoading, setIsLoading] = useState(false);
 
     const handleName = (e) => {
         setName(e.target.value);
@@ -42,12 +44,33 @@ function SignUp() {
         return Object.keys(newError).length === 0;
     }
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        if (validate()) {
-            saveUser({ name: name.trim(), email: email.trim() });
+        if (!validate()) {
+            return;
+        }
+
+        setIsLoading(true);
+
+        try {
+            // Backend ko data bhejo
+            const data = await apiRequest("/api/auth/register", "POST", {
+                name: name.trim(),
+                email: email.trim(),
+                password: password,
+            });
+
+            // Token aur profile save karo
+            saveToken(data.token);
+            saveUser({ name: data.name, email: data.email });
+
             navigate('/dashboard');
+        } catch (err) {
+            // Backend ka error (jaise email already registered)
+            setError({ form: err.message });
+        } finally {
+            setIsLoading(false);
         }
     }
 
@@ -96,7 +119,11 @@ function SignUp() {
                             {error.password && <span className="text-danger d-block mt-1 small">{error.password}</span>}
                         </div>
 
-                        <button type="submit" className="SignUpbtn">Sign up</button>
+                        {error.form && <div className="text-danger mb-3 small">{error.form}</div>}
+
+                        <button type="submit" className="SignUpbtn" disabled={isLoading}>
+                            {isLoading ? "Creating account..." : "Sign up"}
+                        </button>
 
                         <p>
                             Already have an account? <Link to="/login">Log in</Link>
