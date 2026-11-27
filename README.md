@@ -2,9 +2,11 @@
 
 **Bridge the gap between your skills and your dream job.**
 
-SkillBridge is a web app that helps students and freshers prepare for jobs. It compares your skills with a job description, shows what you are missing, turns those gaps into a learning plan, and helps you build a clean, ATS-friendly resume.
+SkillBridge is a full-stack web app that helps students and freshers prepare for jobs. It compares your skills with a job description, shows what you are missing, turns those gaps into a learning plan, and helps you build a clean, ATS-friendly resume.
 
-**Live Demo:** [skillbridge-olive-three.vercel.app](https://skillbridge-olive-three.vercel.app/)
+**Live Demo (frontend):** [skillbridge-olive-three.vercel.app](https://skillbridge-olive-three.vercel.app/)
+
+> **Note:** The backend currently runs locally and is not deployed yet, so signup and login on the live demo will not work. To try the full app, run the frontend and backend on your computer using the steps below.
 
 ## The Problem
 
@@ -17,7 +19,8 @@ Many students and freshers do not know whether their skills match a job, which s
 - **Saved Jobs:** Save analyzed jobs, reopen the full report later, or delete them.
 - **Learning Roadmap:** Create study tasks from the missing skills of your saved jobs, add your own tasks, edit or delete them, and track progress.
 - **Resume Builder:** Fill in personal details, summary, skills, education, projects, experience and certifications, and see a live preview. Keyword suggestions come from your saved jobs. Export as PDF using the browser's print option.
-- **Auto-save:** Everything is stored in the browser using localStorage, so your data stays after a refresh.
+- **User accounts:** Sign up and log in with JWT authentication. Your saved jobs, roadmap tasks and resume are stored in MongoDB and linked only to your account.
+- **Auto-save:** Your resume is saved automatically while you type.
 
 > **Note:** Matching uses a transparent keyword-based algorithm written in JavaScript. It does not use AI. AI-based analysis may be added in a future version.
 
@@ -28,7 +31,9 @@ Many students and freshers do not know whether their skills match a job, which s
 | Frontend | React, Vite, JavaScript |
 | Routing | React Router |
 | Styling | CSS3, Bootstrap 5, Bootstrap Icons |
-| Storage | localStorage |
+| Backend | Java 21, Spring Boot, REST APIs |
+| Database | MongoDB |
+| Authentication | JWT with Spring Security, BCrypt password hashing |
 | PDF export | Browser print |
 
 ## Screenshots
@@ -43,12 +48,29 @@ Many students and freshers do not know whether their skills match a job, which s
 
 ## Getting Started
 
-Make sure Node.js is installed, then run:
+This frontend needs the SkillBridge backend to be running locally.
+
+Backend repo: [skillbridge-backend](https://github.com/Soru42/skillbridge-backend)
+
+**1. Start the backend first** (follow the steps in the backend README).
+
+**2. Clone and install the frontend:**
 
 ```bash
 git clone https://github.com/Soru42/skillbridge.git
 cd skillbridge
 npm install
+```
+
+**3. Create a `.env` file in the project root:**
+
+```text
+VITE_API_URL=http://localhost:8081
+```
+
+**4. Start the app:**
+
+```bash
 npm run dev
 ```
 
@@ -65,10 +87,10 @@ npm run preview
 
 ```text
 src/
-├── components/   Reusable UI parts (cards, sidebar, results)
+├── components/   Reusable UI parts (cards, sidebar, results, ProtectedRoute)
 ├── features/     Resume Builder feature
-├── pages/        Main pages (Dashboard, Job Matcher, Saved Jobs, Roadmap)
-├── utils/        Matching logic and localStorage helpers
+├── pages/        Main pages (Dashboard, Job Matcher, Saved Jobs, Roadmap, Login, Signup)
+├── utils/        Matching logic and API helper files (api.js, jobsApi.js, tasksApi.js, resumeApi.js)
 ├── styles/       CSS files
 ├── App.jsx
 └── main.jsx
@@ -76,15 +98,13 @@ src/
 
 ## Limitations
 
-- Data is saved in the browser only, so it is not shared between devices.
-- The login and signup screens use a local-only profile. There is no real authentication yet.
+- The backend runs locally and is not deployed, so signup and login on the live demo will not work until the backend is hosted.
 - Keyword matching looks for exact skill names and does not understand spelling mistakes or synonyms.
+- Profile and Settings pages are not built yet.
 
 ## Future Scope
 
-- Backend with Java, Spring Boot and REST APIs
-- MongoDB for cloud data storage
-- Secure authentication with Spring Security
+- Deploy the backend (MongoDB Atlas and a hosting service)
 - User profile and settings pages
 - Optional AI-powered job description analysis
 
